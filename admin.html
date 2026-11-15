@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>หลังบ้าน ชานิพพาน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mali:wght@400;600;700&display=swap">
+<style>
+/* หลังบ้านร้าน: ดูออร์เดอร์ + เปลี่ยนสถานะ · ธีมเดียวกับหน้าร้าน (กระดาษเก่า ไม้ ส้มชา) */
+:root { --paper: #F2E4C3; --paper-3: #FBF1D4; --wood: #7A4B27; --wood-deep: #4A2B14; --tea: #E8741C; --leaf: #55702F; --leaf-deep: #33481C;
+  --seal: #C0392B; --seal-deep: #8F2418; --gold: #D9A441; --ink: #2F1B0E; --ink-soft: #6B4E36;
+  --f-sign: "Chonburi", serif; --f-body: "Mali", system-ui, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--seal-deep); outline-offset: 2px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+header { background: linear-gradient(#8C5A30, #6A3F1F); color: #FFF3D6; border-bottom: 4px solid var(--wood-deep); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 12px; }
+h1 { margin: 0; font-family: var(--f-sign); font-weight: 400; font-size: 24px; }
+.btn { padding: 8px 16px; border-radius: 10px; border: 2px solid var(--wood-deep); background: linear-gradient(#F8E2A8, #E4BC68); color: var(--ink); font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--wood-deep); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-deep); }
+.btn.primary { background: linear-gradient(#E5492F, #B5281A); color: #FFF3D6; border-color: var(--seal-deep); box-shadow: 0 3px 0 var(--seal-deep); }
+.btn.quiet { background: transparent; color: #FFF3D6; border-color: #F3D99A; box-shadow: none; }
+.card { margin: 24px auto; padding: 20px; max-width: 520px; background: var(--paper-3); border: 3px solid var(--wood-deep); border-radius: 14px; box-shadow: 0 5px 0 var(--wood-deep); }
+.card h2 { margin: 0 0 8px; font-family: var(--f-sign); font-weight: 400; font-size: 22px; }
+label { display: grid; gap: 4px; margin-top: 12px; font-weight: 700; font-size: 14px; }
+input[type="text"], input[type="password"], input[type="url"] { width: 100%; padding: 10px 12px; border: 2px solid var(--wood-deep); border-radius: 10px; background: #FFFCF3; font-size: 16px; }
+.hint { margin: 8px 0 0; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; }
+.err { margin: 10px 0 0; padding: 8px 12px; border: 2px solid var(--seal); border-radius: 10px; background: rgba(192,57,43,.1); color: var(--seal-deep); font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.stat { padding: 12px 14px; background: var(--paper-3); border: 2px solid var(--wood-deep); border-radius: 12px; box-shadow: 0 3px 0 var(--wood-deep); }
+.stat span { display: block; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+.stat b { font-family: var(--f-sign); font-weight: 400; font-size: 26px; font-variant-numeric: tabular-nums; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { padding: 5px 14px; border-radius: 99px; border: 2px solid var(--wood-deep); background: var(--paper-3); font-weight: 700; font-size: 14px; cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--tea); color: #FFF8E6; }
+.sync { color: var(--ink-soft); font-size: 13px; font-weight: 600; }
+.orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; padding-bottom: 40px; }
+.order { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--paper-3); border: 2.5px solid var(--wood-deep); border-radius: 14px; box-shadow: 0 4px 0 var(--wood-deep); }
+.order.fresh { border-color: var(--seal); box-shadow: 0 4px 0 var(--seal-deep), 0 0 0 4px rgba(192,57,43,.2); }
+.order-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.order-id { font-family: var(--f-sign); font-size: 20px; letter-spacing: .03em; }
+.order-time { color: var(--ink-soft); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.who { font-weight: 700; font-size: 17px; }
+.note { margin: 0; padding: 6px 10px; border-left: 4px solid var(--gold); background: rgba(217,164,65,.15); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.items li { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 14.5px; }
+.items b { flex: none; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1.5px dashed rgba(122,75,39,.5); font-weight: 700; }
+.total b { font-family: var(--f-sign); font-weight: 400; font-size: 22px; color: var(--seal-deep); font-variant-numeric: tabular-nums; }
+.status { align-self: flex-start; padding: 1px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; border: 2px solid; }
+.status.new { color: var(--seal-deep); border-color: var(--seal); background: rgba(192,57,43,.1); }
+.status.paid { color: #1F5A7A; border-color: #2E86AB; background: rgba(46,134,171,.12); }
+.status.making { color: #8A5A00; border-color: var(--gold); background: rgba(217,164,65,.2); }
+.status.done { color: var(--leaf-deep); border-color: var(--leaf); background: rgba(85,112,47,.14); }
+.status.cancelled { color: var(--ink-soft); border-color: var(--ink-soft); background: rgba(107,78,54,.1); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.acts .btn { flex: 1 1 auto; padding: 7px 10px; font-size: 14px; }
+.empty { grid-column: 1 / -1; padding: 40px 16px; text-align: center; color: var(--ink-soft); font-weight: 700; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>หลังบ้าน ชานิพพาน</h1>
+  <div>
+    <button class="btn quiet" id="soundBtn" type="button" hidden></button>
+    <button class="btn quiet" id="logoutBtn" type="button" hidden>ออกจากระบบ</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <!-- เข้าใช้: เก็บลิงก์หลังบ้าน + รหัสร้านไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น -->
+  <form class="card" id="loginForm" hidden>
+    <h2>เข้าใช้หลังบ้าน</h2>
+    <label>ลิงก์หลังบ้าน (Web App ของ Apps Script ลงท้ายด้วย /exec)
+      <input type="url" id="urlInput" required placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    </label>
+    <label>รหัสร้าน (ADMIN_KEY ที่ตั้งไว้ใน Script Properties)
+      <input type="password" id="keyInput" required autocomplete="current-password">
+    </label>
+    <p class="hint">ข้อมูลนี้เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ใช้เครื่องของร้านเท่านั้น และกดออกจากระบบเมื่อใช้เครื่องคนอื่น</p>
+    <p class="err" id="loginErr" hidden></p>
+    <p style="margin:14px 0 0"><button class="btn primary" type="submit">เข้าใช้</button></p>
+  </form>
+
+  <section id="board" hidden>
+    <div class="stats">
+      <div class="stat"><span>ออร์เดอร์วันนี้</span><b id="statCount">0</b></div>
+      <div class="stat"><span>รอจัดการ (ใหม่)</span><b id="statNew">0</b></div>
+      <div class="stat"><span>ยอดที่ยืนยันจ่ายแล้ววันนี้</span><b id="statPaid">0</b></div>
+    </div>
+    <div class="bar">
+      <div class="tabs" id="tabs" role="group" aria-label="กรองตามสถานะ"></div>
+      <span class="sync" id="sync" role="status"></span>
+    </div>
+    <p class="err" id="boardErr" hidden></p>
+    <div class="orders" id="orders"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  /* ---------- ค่าตั้ง + ข้อความ (แก้ที่นี่ที่เดียว) ---------- */
+  var STORE_KEY = "chanippan.admin.v1";
+  var REFRESH_MS = 10000;
+  var STATUS = {
+    new:       { label: "ใหม่ · รอชำระ", next: [["paid", "ยืนยันจ่ายแล้ว"], ["cancelled", "ยกเลิก"]] },
+    paid:      { label: "จ่ายแล้ว",      next: [["making", "เริ่มทำ"], ["cancelled", "ยกเลิก"]] },
+    making:    { label: "กำลังทำ",       next: [["done", "เสร็จ / ส่งมอบแล้ว"]] },
+    done:      { label: "เสร็จแล้ว",     next: [] },
+    cancelled: { label: "ยกเลิก",        next: [["new", "กู้คืน"]] }
+  };
+  var TABS = [["all", "ทั้งหมด"], ["new", "ใหม่"], ["paid", "จ่ายแล้ว"], ["making", "กำลังทำ"], ["done", "เสร็จ"], ["cancelled", "ยกเลิก"]];
+  var PAID_STATES = ["paid", "making", "done"];
+  var ERRORS = { unauthorized: "รหัสร้านไม่ถูกต้อง", network: "ติดต่อหลังบ้านไม่ได้ ตรวจลิงก์และอินเทอร์เน็ต" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { url: "", key: "", orders: [], filter: "all", known: null, fresh: {}, sound: true, timer: 0 };
+
+  /* ---------- เก็บค่าเข้าใช้ในเครื่อง ---------- */
+  function loadSession() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || null; } catch (e) { return null; } }
+  function saveSession() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ url: state.url, key: state.key, sound: state.sound })); } catch (e) {} }
+  function clearSession() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+  /* ---------- เรียกหลังบ้าน ---------- */
+  function api(body) {
+    return fetch(state.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ key: state.key }, body)) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: "network" }; });
+  }
+  function errorText(code) { return ERRORS[code] || ("เกิดข้อผิดพลาด: " + code); }
+
+  /* ---------- ตัวช่วย ---------- */
+  function money(n) { return Number(n || 0).toLocaleString("th-TH") + " บาท"; }
+  function timeText(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }); }
+  function isToday(iso) { var d = new Date(iso), n = new Date(); return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate(); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function beep() {
+    if (!state.sound) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      var ctx = beep.ctx || (beep.ctx = new C());
+      [660, 880].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.18;
+        o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.18);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- วาดหน้าจอ (ใช้ textContent ทั้งหมด กันข้อความแปลกปลอมจากลูกค้า) ---------- */
+  function renderTabs() {
+    var box = $("tabs"); box.textContent = "";
+    TABS.forEach(function (t) {
+      var n = t[0] === "all" ? state.orders.length : state.orders.filter(function (o) { return o.status === t[0]; }).length;
+      var b = el("button", "tab", t[1] + " (" + n + ")");
+      b.type = "button"; b.setAttribute("aria-pressed", state.filter === t[0]);
+      b.onclick = function () { state.filter = t[0]; render(); };
+      box.appendChild(b);
+    });
+  }
+  function renderStats() {
+    var today = state.orders.filter(function (o) { return isToday(o.createdAt); });
+    $("statCount").textContent = today.length;
+    $("statNew").textContent = state.orders.filter(function (o) { return o.status === "new"; }).length;
+    $("statPaid").textContent = money(today.filter(function (o) { return PAID_STATES.indexOf(o.status) >= 0; }).reduce(function (s, o) { return s + o.total; }, 0));
+  }
+  function orderCard(o) {
+    var meta = STATUS[o.status] || { label: o.status, next: [] };
+    var card = el("article", "order" + (state.fresh[o.id] ? " fresh" : ""));
+    var top = el("div", "order-top"); top.appendChild(el("span", "order-id", o.id)); top.appendChild(el("span", "order-time", timeText(o.createdAt)));
+    card.appendChild(top);
+    card.appendChild(el("span", "status " + o.status, meta.label));
+    card.appendChild(el("div", "who", o.name || "(ไม่ระบุชื่อ)"));
+    if (o.note) card.appendChild(el("p", "note", o.note));
+    var ul = el("ul", "items");
+    (o.items || []).forEach(function (it) {
+      var li = el("li"); li.appendChild(el("span", null, it.label + " × " + it.qty)); li.appendChild(el("b", null, money(it.unit * it.qty))); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    var total = el("div", "total"); total.appendChild(el("span", null, "รวม " + o.count + " แก้ว")); total.appendChild(el("b", null, money(o.total)));
+    card.appendChild(total);
+    var acts = el("div", "acts");
+    meta.next.forEach(function (n, i) {
+      var b = el("button", "btn" + (i === 0 && n[0] !== "new" ? " primary" : ""), n[1]); b.type = "button";
+      b.onclick = function () { changeStatus(o.id, n[0], b); };
+      acts.appendChild(b);
+    });
+    if (meta.next.length) card.appendChild(acts);
+    return card;
+  }
+  function render() {
+    renderStats(); renderTabs();
+    var box = $("orders"); box.textContent = "";
+    var list = state.orders.filter(function (o) { return state.filter === "all" || o.status === state.filter; });
+    if (!list.length) { box.appendChild(el("p", "empty", "ยังไม่มีออร์เดอร์ในหมวดนี้")); return; }
+    list.forEach(function (o) { box.appendChild(orderCard(o)); });
+  }
+  function showBoardError(code) { var e = $("boardErr"); e.hidden = !code; e.textContent = code ? errorText(code) : ""; }
+
+  /* ---------- ดึงออร์เดอร์ + แจ้งเตือนของใหม่ ---------- */
+  function refresh() {
+    return api({ action: "list" }).then(function (out) {
+      if (!out.ok) { showBoardError(out.error); if (out.error === "unauthorized") logout(out.error); return out; }
+      showBoardError(null);
+      var ids = {}; out.orders.forEach(function (o) { ids[o.id] = true; });
+      if (state.known) {
+        var added = out.orders.filter(function (o) { return !state.known[o.id]; });
+        added.forEach(function (o) { state.fresh[o.id] = true; });
+        if (added.length) beep();
+      }
+      state.known = ids; state.orders = out.orders;
+      var waiting = out.orders.filter(function (o) { return o.status === "new"; }).length;
+      document.title = (waiting ? "(" + waiting + ") " : "") + "หลังบ้าน ชานิพพาน";
+      $("sync").textContent = "อัปเดตล่าสุด " + new Date().toLocaleTimeString("th-TH");
+      render();
+      return out;
+    });
+  }
+  function changeStatus(id, status, button) {
+    button.disabled = true;
+    api({ action: "status", id: id, status: status }).then(function (out) {
+      if (!out.ok) { showBoardError(out.error); button.disabled = false; return; }
+      delete state.fresh[id];
+      refresh();
+    });
+  }
+
+  /* ---------- เข้า/ออก ---------- */
+  function showBoard() {
+    $("loginForm").hidden = true; $("board").hidden = false; $("logoutBtn").hidden = false; $("soundBtn").hidden = false;
+    updateSoundBtn();
+    clearInterval(state.timer);
+    state.timer = setInterval(refresh, REFRESH_MS);
+  }
+  function showLogin(code) {
+    clearInterval(state.timer);
+    $("board").hidden = true; $("logoutBtn").hidden = true; $("soundBtn").hidden = true; $("loginForm").hidden = false;
+    $("urlInput").value = state.url || "";
+    var e = $("loginErr"); e.hidden = !code; e.textContent = code ? errorText(code) : "";
+  }
+  function logout(code) {
+    clearSession(); state.key = ""; state.orders = []; state.known = null; state.fresh = {};
+    document.title = "หลังบ้าน ชานิพพาน";
+    showLogin(code || null);
+  }
+  function updateSoundBtn() { $("soundBtn").textContent = state.sound ? "เสียงเตือน: เปิด" : "เสียงเตือน: ปิด"; }
+
+  $("loginForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    state.url = $("urlInput").value.trim(); state.key = $("keyInput").value;
+    $("keyInput").value = "";
+    refresh().then(function (out) {
+      if (!out.ok) { showLogin(out.error); return; }
+      saveSession(); showBoard();
+    });
+  });
+  $("logoutBtn").addEventListener("click", function () { logout(null); });
+  $("soundBtn").addEventListener("click", function () { state.sound = !state.sound; saveSession(); updateSoundBtn(); if (state.sound) beep(); });
+
+  var saved = loadSession();
+  if (saved && saved.url && saved.key) {
+    state.url = saved.url; state.key = saved.key; state.sound = saved.sound !== false;
+    showBoard();
+    refresh();
+  } else {
+    showLogin(null);
+  }
+})();
+</script>
+</body>
+</html>
